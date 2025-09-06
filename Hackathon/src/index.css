@@ -1,0 +1,209 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Beefy Finance Design System - DeFi Space Theme */
+
+@layer base {
+  :root {
+    /* Core Beefy Colors */
+    --background: 225 25% 8%;          /* Deep space navy */
+    --foreground: 240 12% 95%;         /* Bright white text */
+    
+    --card: 225 20% 10%;               /* Card background */
+    --card-foreground: 240 12% 95%;    /* Card text */
+    
+    --popover: 225 20% 10%;
+    --popover-foreground: 240 12% 95%;
+    
+    --primary: 180 100% 42%;           /* Neon teal */
+    --primary-foreground: 225 25% 8%;  /* Dark text on teal */
+    
+    --secondary: 260 60% 25%;          /* Purple accent */
+    --secondary-foreground: 240 12% 95%;
+    
+    --muted: 225 15% 15%;              /* Muted backgrounds */
+    --muted-foreground: 240 8% 70%;    /* Muted text */
+    
+    --accent: 280 80% 60%;             /* Bright purple */
+    --accent-foreground: 225 25% 8%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    
+    --border: 225 15% 20%;             /* Subtle borders */
+    --input: 225 15% 15%;
+    --ring: 180 100% 42%;              /* Focus ring */
+    
+    --radius: 0.75rem;
+    
+    /* Beefy Custom Design Tokens */
+    --gradient-hero: linear-gradient(135deg, hsl(225 25% 8%) 0%, hsl(260 30% 12%) 50%, hsl(225 25% 8%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(225 20% 10%) 0%, hsl(225 25% 12%) 100%);
+    --gradient-primary: linear-gradient(135deg, hsl(180 100% 42%) 0%, hsl(200 100% 45%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(280 80% 60%) 0%, hsl(300 70% 55%) 100%);
+    
+    /* Glows and Shadows */
+    --glow-primary: 0 0 40px hsl(180 100% 42% / 0.3);
+    --glow-accent: 0 0 30px hsl(280 80% 60% / 0.25);
+    --shadow-card: 0 8px 32px hsl(225 25% 4% / 0.6);
+    --shadow-button: 0 4px 16px hsl(180 100% 42% / 0.3);
+    
+    /* Animation Variables */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+}
+
+@layer components {
+  /* Beefy Component Styles */
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+  
+  .gradient-card {
+    background: var(--gradient-card);
+    box-shadow: var(--shadow-card);
+  }
+  
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+  
+  .gradient-accent {
+    background: var(--gradient-accent);
+  }
+  
+  .glow-primary {
+    box-shadow: var(--glow-primary);
+  }
+  
+  .glow-accent {
+    box-shadow: var(--glow-accent);
+  }
+  
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+  
+  .transition-bounce {
+    transition: var(--transition-bounce);
+  }
+  
+  /* Beefy Button Variants */
+  .btn-hero {
+    @apply bg-primary text-primary-foreground px-8 py-4 rounded-lg font-semibold transition-smooth;
+    box-shadow: var(--shadow-button);
+  }
+  
+  .btn-hero:hover {
+    @apply scale-105;
+    box-shadow: var(--glow-primary);
+  }
+  
+  .btn-secondary {
+    @apply border border-border bg-card text-card-foreground px-6 py-3 rounded-lg font-medium transition-smooth;
+  }
+  
+  .btn-secondary:hover {
+    @apply border-primary/50 bg-primary/10;
+  }
+  
+  /* Animated Background */
+  .particles-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    background: hsl(180 100% 42% / 0.3);
+    animation: float 20s infinite linear;
+  }
+  
+  .particle:nth-child(2) { animation-delay: -5s; }
+  .particle:nth-child(3) { animation-delay: -10s; }
+  .particle:nth-child(4) { animation-delay: -15s; }
+}
+
+@layer utilities {
+  /* Counter Animation */
+  .counter {
+    @apply font-bold text-4xl md:text-5xl;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
